@@ -159,8 +159,8 @@ erDiagram
 ### Langkah Setup
 ```bash
 # 1. Clone repository
-git clone <repository-url>
-cd seal-taskflow
+git clone https://github.com/m4ulanaash/task-flow.git
+cd task-flow
 
 # 2. Install dependencies
 npm install
