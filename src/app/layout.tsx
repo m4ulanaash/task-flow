@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
+const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const geistMono = Geist_Mono({
@@ -15,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "TaskFlow — Team Project & Task Management",
   description:
-    "Fullstack team project and task management system with role-based access control, sequential workflows, and secure attachments.",
+    "Fullstack team project and task management workspace with server-side RBAC, sequential workflows, and private attachments.",
 };
 
 export default function RootLayout({
@@ -24,8 +25,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+    <html
+      lang="id"
+      className={`${plusJakartaSans.variable} ${geistMono.variable}`}
+    >
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased selection:bg-primary/15 selection:text-primary">
         {children}
       </body>
     </html>

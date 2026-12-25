@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { UsersTable } from "@/components/admin/users-table";
 import { cn } from "@/lib/utils";
 
 export default async function AdminUsersPage() {
@@ -22,7 +23,7 @@ export default async function AdminUsersPage() {
 
   if (currentUser.role !== Role.ADMIN) {
     return (
-      <Card className="mx-auto max-w-lg">
+      <Card className="mx-auto mt-8 max-w-lg shadow-none">
         <CardHeader>
           <div className="flex items-center gap-2 text-destructive">
             <ShieldAlert className="size-5" />
@@ -64,49 +65,31 @@ export default async function AdminUsersPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-2 border-b pb-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Manajemen Pengguna</h1>
-          <p className="text-sm text-muted-foreground">
-            Daftar seluruh pengguna terdaftar beserta peran global saat ini.
+          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            Admin Console
+          </p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight">
+            Manajemen Pengguna
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Ubah peran global (MEMBER &harr; ADMIN) atau hapus akun pengguna. Perubahan berlaku seketika.
           </p>
         </div>
-        <Badge variant="default" className="gap-1">
+        <Badge variant="default" className="w-fit gap-1">
           <Users className="size-3" />
           {users.length} Pengguna
         </Badge>
       </div>
 
-      <Card>
-        <CardContent className="overflow-x-auto p-0">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b bg-muted/40 text-xs uppercase text-muted-foreground">
-              <tr>
-                <th className="px-4 py-3 font-medium">Nama</th>
-                <th className="px-4 py-3 font-medium">Email</th>
-                <th className="px-4 py-3 font-medium">Role</th>
-                <th className="px-4 py-3 font-medium">Proyek</th>
-                <th className="px-4 py-3 font-medium">Task</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y">
-              {users.map((u) => (
-                <tr key={u.id} className="hover:bg-muted/20">
-                  <td className="px-4 py-3 font-medium">{u.name}</td>
-                  <td className="px-4 py-3 text-muted-foreground">{u.email}</td>
-                  <td className="px-4 py-3">
-                    <Badge variant={u.role === Role.ADMIN ? "default" : "secondary"}>
-                      {u.role}
-                    </Badge>
-                  </td>
-                  <td className="px-4 py-3">{u._count.memberships}</td>
-                  <td className="px-4 py-3">{u._count.assignedTasks}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </CardContent>
-      </Card>
+      <UsersTable
+        currentAdminId={currentUser.id}
+        initialUsers={users.map((u) => ({
+          ...u,
+          createdAt: u.createdAt.toISOString(),
+        }))}
+      />
     </div>
   );
 }

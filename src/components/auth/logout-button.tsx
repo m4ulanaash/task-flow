@@ -25,6 +25,7 @@ export function LogoutButton() {
       type="button"
       variant="outline"
       size="sm"
+      className="w-full justify-center"
       onClick={handleLogout}
       disabled={loading}
     >

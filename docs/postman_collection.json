@@ -1,0 +1,231 @@
+{
+  "info": {
+    "name": "TaskFlow API Collection",
+    "description": "SEAL Batch 1 2027 Fullstack Technical Test — Complete API endpoints for Auth, Projects, Members, Tasks, Private Attachments, and Admin Users.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "projectId", "value": "seed_project_website_redesign" },
+    { "key": "privateProjectId", "value": "seed_project_mobile_mvp" },
+    { "key": "taskId", "value": "seed_task_web_4" },
+    { "key": "attachmentId", "value": "" },
+    { "key": "userId", "value": "seed_user_budi" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/sign-up/email",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Andi Pratama\",\n  \"email\": \"andi@taskflow.dev\",\n  \"password\": \"Member123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login Admin (Seeder)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/sign-in/email",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@taskflow.dev\",\n  \"password\": \"Admin123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login Member Budi (Seeder)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/auth/sign-in/email",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"budi@taskflow.dev\",\n  \"password\": \"Member123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current Session",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/auth/get-session"
+          }
+        },
+        {
+          "name": "Sign Out",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/auth/sign-out"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects & Members",
+      "item": [
+        {
+          "name": "List Accessible Projects",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/projects" }
+        },
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/projects",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Q1 Product Launch\",\n  \"description\": \"Koordinasi rilis fitur kuartal 1\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Project Detail",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/projects/{{projectId}}" }
+        },
+        {
+          "name": "Update Project (Owner/Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/projects/{{projectId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Website Redesign 2027 (Updated)\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Add Project Member (Owner/Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/projects/{{projectId}}/members",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@taskflow.dev\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Remove Project Member (Owner/Admin)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/projects/{{projectId}}/members/{{userId}}"
+          }
+        },
+        {
+          "name": "Delete Project (Owner/Admin)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/projects/{{projectId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Tasks & Attachments",
+      "item": [
+        {
+          "name": "List & Filter Project Tasks",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/projects/{{projectId}}/tasks?q=&status=ALL&assigneeId=ALL"
+          }
+        },
+        {
+          "name": "Create Task (JSON)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/projects/{{projectId}}/tasks",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Audit keamanan API\",\n  \"description\": \"Verifikasi seluruh endpoint RBAC dan magic-byte upload.\",\n  \"assigneeId\": \"seed_user_budi\",\n  \"dueDate\": \"2027-01-15\",\n  \"priority\": \"HIGH\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Task Detail",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/{{taskId}}" }
+        },
+        {
+          "name": "Update Task Status (Sequential)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/tasks/{{taskId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_PROGRESS\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Upload Task Attachment (Multipart <= 2MB)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/tasks/{{taskId}}/attachments",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file", "type": "file", "src": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Download Private Attachment",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/attachments/{{attachmentId}}/download"
+          }
+        },
+        {
+          "name": "Delete Attachment",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/attachments/{{attachmentId}}"
+          }
+        },
+        {
+          "name": "Delete Task",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/tasks/{{taskId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Admin Users (Admin Only)",
+      "item": [
+        {
+          "name": "List All Users",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/admin/users" }
+        },
+        {
+          "name": "Update User Role",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/admin/users/{{userId}}/role",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role\": \"ADMIN\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/admin/users/{{userId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
