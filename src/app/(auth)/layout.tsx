@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Layers } from "lucide-react";
 import { getSessionUser } from "@/lib/auth-guard";
+import { TaskFlowLogo } from "@/components/brand/taskflow-logo";
 
 export default async function AuthLayout({
   children,
@@ -19,9 +19,7 @@ export default async function AuthLayout({
         href="/"
         className="mb-6 flex items-center gap-2.5 text-foreground transition-opacity hover:opacity-85"
       >
-        <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-          <Layers className="size-5" />
-        </div>
+        <TaskFlowLogo className="size-9 shadow-sm" />
         <span className="text-lg font-semibold tracking-tight">TaskFlow</span>
       </Link>
 

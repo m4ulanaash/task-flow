@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, CheckCircle2, Layers, Lock, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Lock, ShieldCheck } from "lucide-react";
+import { TaskFlowLogo } from "@/components/brand/taskflow-logo";
 import { getSessionUser } from "@/lib/auth-guard";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -16,9 +17,7 @@ export default async function HomePage() {
       <header className="border-b bg-background/80 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Layers className="size-4" />
-            </div>
+            <TaskFlowLogo className="size-8" />
             <span className="text-base font-semibold tracking-tight">TaskFlow</span>
           </div>
           <div className="flex items-center gap-2">

@@ -4,7 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Role } from "@prisma/client";
-import { FolderKanban, Layers, Menu, Shield, X } from "lucide-react";
+import { FolderKanban, Menu, Shield, X } from "lucide-react";
+import { TaskFlowLogo } from "@/components/brand/taskflow-logo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { LogoutButton } from "@/components/auth/logout-button";
@@ -97,9 +98,7 @@ export function AppShell({ user, children }: AppShellProps) {
       {/* Desktop Sidebar */}
       <aside className="hidden w-60 shrink-0 flex-col border-r bg-sidebar md:flex">
         <div className="flex h-14 items-center gap-2.5 border-b px-4">
-          <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-            <Layers className="size-4" />
-          </div>
+          <TaskFlowLogo className="size-7" />
           <span className="text-sm font-bold tracking-tight">TaskFlow</span>
         </div>
         {navLinks}
@@ -116,9 +115,7 @@ export function AppShell({ user, children }: AppShellProps) {
           <aside className="relative z-10 flex w-64 max-w-[80vw] flex-col bg-sidebar shadow-xl">
             <div className="flex h-14 items-center justify-between border-b px-4">
               <div className="flex items-center gap-2">
-                <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                  <Layers className="size-4" />
-                </div>
+                <TaskFlowLogo className="size-7" />
                 <span className="text-sm font-bold tracking-tight">TaskFlow</span>
               </div>
               <Button
@@ -141,9 +138,7 @@ export function AppShell({ user, children }: AppShellProps) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-card px-4 md:hidden">
           <Link href="/dashboard" className="flex items-center gap-2">
-            <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-              <Layers className="size-4" />
-            </div>
+            <TaskFlowLogo className="size-7" />
             <span className="text-sm font-bold tracking-tight">TaskFlow</span>
           </Link>
           <Button
