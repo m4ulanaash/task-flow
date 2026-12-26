@@ -21,7 +21,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
     <LoginForm
       callbackUrl={callbackUrl}
       oauthProviders={oauthProviders}
-      showDemoAccounts={process.env.NODE_ENV !== "production"}
+      showDemoAccounts={true}
     />
   );
 }
